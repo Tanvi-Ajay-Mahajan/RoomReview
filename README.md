@@ -1,248 +1,223 @@
-# RoomRevive  – AI-Powered Interior Design & Renovation Planning
+# RoomReview – AI-Powered Interior Design & Renovation Planning
 
-RoomRevive is an AI-powered interior design and renovation planning platform that helps users transform their living spaces through intelligent room analysis, realistic AI makeovers, budget optimisation, and material calculations.
+RoomReview is an AI-powered interior design and renovation planning application that helps users analyze their rooms, explore design makeovers, estimate renovation materials, and plan improvements within a budget.
 
-The application combines Artificial Intelligence, full-stack web development, and algorithmic optimisation to simplify interior design and renovation planning.
+## Live Demo
 
-## 🌐 Live Demo
+https://room-review-drab.vercel.app
 
-**Live Website:** https://room-review-drab.vercel.app
-
-## ✨ Key Features
+## Key Features
 
 ### 1. AI Room Analysis
-- Upload room photographs for AI-powered analysis.
-- Uses Google Gemini Vision through Supabase Edge Functions.
-- Analyses room conditions, lighting, furniture, and structural aspects.
-- Provides safety observations and estimated renovation budgets.
+- Upload a room photo for AI-based analysis.
+- Identify visible room conditions, furniture, lighting, and design characteristics.
+- Receive practical suggestions and renovation considerations.
+- Get indicative budget estimates based on the analysis.
 
-### 2. AI Design Studio – Room Makeover
-- Transforms uploaded room photographs into AI-generated interior designs.
-- Supports multiple interior design styles:
-  - Modern
-  - Minimalist
-  - Scandinavian
-  - Traditional Indian
-- Generates personalised makeover concepts while aiming to preserve the original room layout and perspective.
+### 2. AI Design Studio
+- Generate redesigned room previews from uploaded room photos.
+- Explore styles such as Modern, Minimalist, Scandinavian, and Traditional Indian.
+- Create design inspiration while aiming to preserve the existing room layout and perspective.
 
-### 3. Budget Optimisation
-- Implements a 0/1 Knapsack optimisation algorithm using TypeScript.
-- Selects renovation items based on cost and priority scores.
-- Helps maximise renovation benefits within a specified budget.
+### 3. Budget Optimizer
+- Plan renovation items within a defined budget.
+- Uses the **0/1 Knapsack algorithm** to select a useful combination of items.
+- Considers item cost and priority to maximize overall benefit without exceeding the budget.
 
 ### 4. Material Calculator
-Calculates estimated renovation material requirements, including:
-- Paint quantity in litres.
-- Tile box requirements.
-- Wallpaper roll requirements.
-- Curtain fabric requirements.
-- Material costs and wastage calculations.
+Estimate quantities and costs for common renovation materials, including:
+- Paint
+- Tiles
+- Wallpaper
+- Curtain fabric
+
+Calculations can account for wastage and estimated material costs.
 
 ### 5. Renovation Planning
-- Budget planning and expense management.
-- Material estimation and cost breakdowns.
-- Personalised room improvement recommendations.
-- Renovation planning support.
+- Organize renovation ideas and material requirements.
+- Review estimated expenses.
+- Support informed, budget-conscious room improvement decisions.
 
-## 🛠️ Technology Stack
+## Technology Stack
 
-| Category | Technologies |
+| Area | Technologies |
 |---|---|
-| Frontend | React.js, TypeScript, Vite |
+| Frontend | React, TypeScript, Vite |
+| Styling and UI | Tailwind CSS |
 | Backend Services | Supabase |
 | Database | Supabase PostgreSQL |
-| AI Integration | Google Gemini |
-| Serverless Functions | Supabase Edge Functions |
-| Styling | Project-configured CSS and UI libraries |
+| AI | Google Gemini API |
+| Server-side AI Integration | Supabase Edge Functions |
 | Deployment | Vercel, Render |
 | Version Control | Git, GitHub |
 
-## 🏗️ System Architecture
+## Application Architecture
 
-The application follows a modern full-stack architecture:
+1. The user uploads a room image or enters renovation details through the React frontend.
+2. The frontend communicates with Supabase services.
+3. Supabase Edge Functions securely call the Gemini API for supported AI features.
+4. The application displays the generated analysis or makeover results.
+5. The budget optimizer and material calculator perform planning calculations in the application.
 
-1. Users interact with the React and TypeScript frontend.
-2. Room photographs and user inputs are processed through application workflows.
-3. AI requests are sent to Supabase Edge Functions.
-4. Google Gemini handles AI-based room analysis and makeover generation.
-5. Supabase PostgreSQL manages application data.
-6. Row Level Security (RLS) policies help protect user data.
-7. The frontend is deployed through Vercel and Render.
+## Project Structure
 
-### AI Edge Functions
+```text
+RoomReview/
+└── project/
+    ├── public/
+    ├── src/
+    ├── supabase/
+    │   └── functions/
+    │       ├── ai-room-analysis/
+    │       └── ai-room-makeover/
+    ├── package.json
+    ├── package-lock.json
+    └── vite.config.ts
+```
 
-- `ai-room-analysis` – Handles AI-powered room image analysis.
-- `ai-room-makeover` – Handles AI-powered interior makeover generation.
-
-## 🧠 Algorithm Implementation
-
-### 0/1 Knapsack Budget Optimisation
-
-RoomRevive AI implements a deterministic 0/1 Knapsack algorithm in TypeScript.
-
-**Objective:** Maximise the total renovation priority score while ensuring that the total selected cost does not exceed the user's budget.
-
-The algorithm evaluates available renovation items and selects an optimal combination based on their cost and priority.
-
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
-- Node.js
-- npm
-- Git
-- Supabase account
-- Google Gemini API key
+- Node.js and npm
+- A Supabase project
+- A Google Gemini API key for AI features
 
 ### 1. Clone the Repository
 
+Replace the placeholder with your actual GitHub repository URL.
+
 ```bash
 git clone <YOUR_GITHUB_REPOSITORY_URL>
+cd RoomReview
 ```
 
-### 2. Navigate to the Project Directory
+If the frontend is inside a `project` folder:
 
 ```bash
-cd RoomRevive-AI
 cd project
 ```
 
-### 3. Install Dependencies
+### 2. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 4. Configure Environment Variables
+### 3. Configure Environment Variables
 
-Create a `.env` file in the project directory.
-
-Add the following:
+Create a `.env` file in the Vite application root:
 
 ```env
-VITE_SUPABASE_URL=YOUR_SUPABASE_PROJECT_URL
-VITE_SUPABASE_ANON_KEY=YOUR_SUPABASE_PUBLIC_KEY
+VITE_SUPABASE_URL=your_supabase_project_url
+VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
 ```
 
-Use your actual Supabase project URL and public anon or publishable key.
+Use the exact variable names expected by your application's Supabase client.
 
-### 5. Configure Supabase
+### 4. Configure Supabase and Gemini
 
-- Connect your Supabase project.
-- Configure the required database tables and RLS policies.
-- Deploy the required Edge Functions:
-  - `ai-room-analysis`
-  - `ai-room-makeover`
+- Create or select your Supabase project.
+- Configure the database and required access policies.
+- Deploy the required Supabase Edge Functions, including `ai-room-analysis` and `ai-room-makeover`.
+- Add your Gemini API key as a Supabase secret named `GEMINI_API_KEY`.
 
-### 6. Configure Gemini API
+Using Supabase CLI:
 
-Add your Gemini API key to Supabase Secrets.
-
-Secret name:
-
-```text
-GEMINI_API_KEY
+```bash
+supabase secrets set GEMINI_API_KEY=your_gemini_api_key
 ```
 
-**Important:** Never expose your Gemini API key or Supabase service-role key in frontend code or GitHub.
+Never expose the Gemini API key in frontend code or commit private keys to GitHub.
 
-### 7. Run the Application
+### 5. Run the Application
 
 ```bash
 npm run dev
 ```
 
-### 8. Build the Application
+Open the local URL displayed by Vite in your terminal.
+
+### 6. Build for Production
 
 ```bash
 npm run build
 ```
 
-If configured in `package.json`, run:
+The production build is generally generated inside the `dist` directory.
 
-```bash
-npm run typecheck
-npm run lint
-```
+## Deployment
 
-## ☁️ Deployment
+### Vercel
 
-### Vercel Deployment
+1. Push the project to GitHub.
+2. Import the repository into Vercel.
+3. Set the root directory to the folder containing the frontend `package.json`.
+4. Select the Vite framework preset.
+5. Set the build command to `npm run build`.
+6. Set the output directory to `dist`.
+7. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
+8. Deploy the project.
 
-The frontend is deployed on Vercel.
+If the application uses client-side routes, configure a rewrite so route refreshes resolve to `index.html`.
 
-**Live URL:** https://room-review-drab.vercel.app
+### Render
 
-Deployment configuration:
+1. Create a Static Site on Render and connect your GitHub repository.
+2. Set the root directory to the folder containing the frontend `package.json`.
+3. Set the build command to `npm install && npm run build`.
+4. Set the publish directory to `dist`.
+5. Add the required public Vite environment variables.
+6. Deploy the site.
 
-| Setting | Value |
-|---|---|
-| Framework | Vite |
-| Build Command | `npm run build` |
-| Output Directory | `dist` |
-| Install Command | `npm install` |
+## Security Notes
 
-Configure the required Supabase frontend environment variables in the Vercel dashboard.
+- Keep the Gemini API key in Supabase Edge Function secrets.
+- Never expose Supabase service-role keys in frontend code.
+- Do not commit `.env` files containing secrets.
+- Use appropriate Supabase Row Level Security policies.
+- Only expose the public/anon key in the frontend when database policies are configured correctly.
 
-### Render Deployment
+## Troubleshooting
 
-The application frontend is also deployed as a Render Static Site.
+### Gemini API Quota or Rate-Limit Error (429)
 
-Typical configuration:
-
-| Setting | Value |
-|---|---|
-| Build Command | `npm install && npm run build` |
-| Publish Directory | `dist` |
-
-## 🔐 Security
-
-- API keys are managed through server-side Supabase Secrets.
-- Supabase Row Level Security policies help protect database records.
-- Sensitive credentials should never be committed to GitHub.
-- Frontend environment variables contain only public configuration.
-- AI requests are handled through Supabase Edge Functions.
-
-## ⚙️ Troubleshooting
-
-### Gemini API 429 Error
-
-A 429 Resource Exhausted error indicates that the Gemini API quota or rate limit has been exceeded.
+A `429 RESOURCE_EXHAUSTED` response usually means the API quota or rate limit has been reached. It does not automatically mean the API key is invalid.
 
 Possible solutions:
-- Wait for the retry interval.
-- Reduce unnecessary input tokens.
-- Avoid multiple simultaneous AI requests.
-- Check Google AI Studio usage and rate limits.
+- Wait and retry after the quota window resets.
+- Avoid sending multiple AI requests simultaneously.
+- Reduce image size and unnecessary prompt content.
+- Check model limits and quota in Google AI Studio.
+- Handle rate-limit errors gracefully in the application.
 
-Rate Limit Dashboard:
+### Supabase Function Errors
 
-https://aistudio.google.com/rate-limit
+- Confirm that the required Edge Functions are deployed.
+- Confirm that `GEMINI_API_KEY` is configured as a Supabase secret.
+- Check function logs in the Supabase dashboard.
+- Verify that the frontend calls the correct function names and project URL.
 
-### AI Features Not Working
+### Environment Variable Changes Are Not Reflected
 
-Check the following:
-- Supabase Edge Functions are deployed.
-- `GEMINI_API_KEY` is configured in Supabase Secrets.
-- Supabase project URL is correct.
-- Frontend environment variables are configured correctly.
-- Supabase function logs for errors.
+After changing Vite environment variables, restart the local development server. For deployed applications, update the hosting environment variables and trigger a new deployment.
 
-## 🔮 Future Enhancements
+## Future Improvements
 
-- Additional interior design styles.
-- More advanced AI-powered recommendations.
-- Enhanced renovation cost estimation.
-- Improved project tracking and reporting.
-- Expanded material and furniture recommendations.
+- More interior design styles and customization options.
+- Improved renovation cost estimates using regional pricing.
+- Save and compare multiple room makeover designs.
+- Exportable renovation plans and material reports.
+- Additional accessibility and usability improvements.
 
-## 👩‍💻 Author
+## Author
 
 **Tanvi Mahajan**
 
-- GitHub: https://github.com/Tanvi-Ajay-Mahajan
-- Live Project: https://room-review-drab.vercel.app
+Computer Science and Design  
+Pune, Maharashtra, India
 
 ---
 
-**RoomRevive AI – Transform Your Space, Plan Your Budget, and Redesign with AI.**
+**RoomReview** – Analyze, redesign, and plan your room improvements with AI.
+
